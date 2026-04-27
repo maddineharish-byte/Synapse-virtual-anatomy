@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cyan:      #00D4FF;
+  --cyan-dim:  #007A99;
+  --violet:    #7B2FBE;
+  --red:       #FF3D71;
+  --gold:      #FFB800;
+  --black:     #04060F;
+  --navy:      #080E24;
+  --panel:     #0D1530;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar              { width: 4px; }
+::-webkit-scrollbar-track        { background: var(--black); }
+::-webkit-scrollbar-thumb        { background: var(--cyan-dim); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover  { background: var(--cyan); }
+
+/* ── Selection ──────────────────────────────────────────── */
+::selection { background: #00D4FF30; color: #00D4FF; }
+
+/* ── Cinematic Glass ────────────────────────────────────── */
+.glass {
+  background:     rgba(13, 21, 48, 0.4);
+  backdrop-filter: blur(24px) saturate(1.8);
+  border:         1px solid rgba(0, 212, 255, 0.1);
+  box-shadow:     0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-bright {
+  background:     rgba(0, 212, 255, 0.08);
+  backdrop-filter: blur(24px);
+  border:         1px solid rgba(0, 212, 255, 0.3);
+  box-shadow:     0 0 20px rgba(0, 212, 255, 0.1);
+}
+
+.glass-dark {
+  background:     rgba(4, 6, 15, 0.7);
+  backdrop-filter: blur(20px);
+  border:         1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ── Vitals Card ────────────────────────────────────────── */
+.vitals-card {
+  @apply glass p-4 rounded-xl border-l-4;
+  border-left-color: var(--cyan);
+  background: linear-gradient(90deg, rgba(0, 212, 255, 0.05) 0%, transparent 100%);
+}
+
+/* ── Glow Text ───────────────────────────────────────────── */
+.glow-cyan  { text-shadow: 0 0 15px rgba(0, 212, 255, 0.5); }
+.glow-violet{ text-shadow: 0 0 15px rgba(123, 47, 190, 0.5); }
+.glow-red   { text-shadow: 0 0 15px rgba(255, 61, 113, 0.5); }
+
+/* ── Noise grain overlay ─────────────────────────────────── */
+body::after {
+  content:  '';
+  position: fixed;
+  inset:    0;
+  pointer-events: none;
+  z-index:  9999;
+  opacity:  0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Scanline effect ─────────────────────────────────────── */
+.scanlines::before {
+  content:  '';
+  position: absolute;
+  inset:    0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 212, 255, 0.01) 2px,
+    rgba(0, 212, 255, 0.01) 4px
+  );
+  z-index: 1;
+}
+
+/* ── Grid Background ─────────────────────────────────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* ── Cyber border ────────────────────────────────────────── */
+.cyber-border {
+  position: relative;
+}
+.cyber-border::before,
+.cyber-border::after {
+  content:  '';
+  position: absolute;
+  width:    10px;
+  height:   10px;
+  border-color: var(--cyan);
+  border-style: solid;
+}
+.cyber-border::before {
+  top: 0; left: 0;
+  border-width: 2px 0 0 2px;
+}
+.cyber-border::after {
+  bottom: 0; right: 0;
+  border-width: 0 2px 2px 0;
+}
+
+/* ── Button ──────────────────────────────────────────────── */
+.btn-primary {
+  @apply relative inline-flex items-center gap-3 px-8 py-3 font-display font-semibold text-sm tracking-widest uppercase overflow-hidden;
+  background:  rgba(0, 212, 255, 0.05);
+  border:      1px solid rgba(0, 212, 255, 0.3);
+  color:       var(--cyan);
+  clip-path:   polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  transition:  all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.btn-primary::before {
+  content: '';
+  @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+}
+.btn-primary:hover {
+  background:  rgba(0, 212, 255, 0.15);
+  border-color: var(--cyan);
+  box-shadow:  0 0 20px rgba(0, 212, 255, 0.3);
+  transform:   scale(1.02);
+}
+.btn-primary:hover::before {
+  @apply opacity-100;
+  animation: shine 1.5s infinite;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ── Stat Number ─────────────────────────────────────────── */
+.stat-num {
+  @apply font-display font-bold text-5xl;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── AR UI overlay elements ──────────────────────────────── */
+.ar-hud {
+  @apply fixed font-mono text-xs tracking-widest;
+  color: var(--cyan);
+  text-shadow: 0 0 8px var(--cyan);
+}
+
+/* ── Timer bar ───────────────────────────────────────────── */
+.timer-container {
+  @apply w-full h-1 bg-white/10 rounded-full overflow-hidden;
+}
+.timer-fill {
+  @apply h-full transition-all duration-1000 ease-linear;
+  background: linear-gradient(90deg, var(--cyan), var(--red));
+}
+
+/* ── Label bubble ────────────────────────────────────────── */
+.anatomy-label {
+  background:     rgba(0, 212, 255, 0.08);
+  border:         1px solid rgba(0, 212, 255, 0.3);
+  backdrop-filter: blur(12px);
+  border-radius:  4px;
+  padding:        6px 12px;
+  font-family:    'Chakra Petch', monospace;
+  font-size:      12px;
+  color:          #00D4FF;
+  white-space:    nowrap;
+  pointer-events: none;
+  box-shadow:     0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Heart Rate Animation ────────────────────────────────── */
+@keyframes heart-beat {
+  0% { transform: scale(1); opacity: 0.8; }
+  15% { transform: scale(1.3); opacity: 1; }
+  30% { transform: scale(1); opacity: 0.8; }
+  45% { transform: scale(1.15); opacity: 0.9; }
+  60% { transform: scale(1); opacity: 0.8; }
+}
+.animate-heart-beat {
+  animation: heart-beat 1.2s infinite ease-in-out;
+}
